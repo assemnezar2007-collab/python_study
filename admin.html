@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة الأدمن — PyBlue Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">Py</div>
+        <div class="brand-text">
+          <h1>صفحة الأدمن</h1>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">🎓 العودة للمنصة</a>
+        <button class="btn btn-secondary btn-sm hidden" id="cloudSettingsBtn">☁️ الربط السحابي</button>
+        <button class="btn btn-secondary btn-icon" id="themeToggleBtn" title="تبديل الوضع الليلي/النهاري">🌙</button>
+        <button class="btn btn-danger btn-sm hidden" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LOGIN GATE ==================== -->
+  <main class="container">
+    <section id="adminLoginSection" class="admin-login-wrapper">
+      <div class="admin-login-card">
+        <div class="admin-lock-icon">🛡️</div>
+        <h2 style="margin-bottom: 18px;">دخول الأدمن</h2>
+
+        <form id="adminLoginForm">
+          <div class="form-group" style="text-align:right;">
+            <label for="adminPasswordInput">كلمة المرور</label>
+            <input
+              type="password"
+              id="adminPasswordInput"
+              class="form-control"
+              placeholder="أدخل كلمة المرور..."
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <p id="loginErrorMsg" class="hidden" style="color:var(--danger); font-size:0.86rem; font-weight:700; margin-bottom:12px;">
+            ❌ كلمة المرور غير صحيحة!
+          </p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">دخول للوحة التحكم</button>
+        </form>
+
+        <p style="margin-top:16px; font-size:0.8rem; color:var(--text-muted);">
+          كلمة المرور الافتراضية: <code>admin123</code> (يمكنك تغييرها من ملف <code>js/config.js</code>)
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== DASHBOARD CONTENT ==================== -->
+    <section id="adminDashboardSection" class="hidden" style="padding: 20px 0 40px;">
+      <!-- Sync Status Banner -->
+      <div class="sync-banner">
+        <div>
+          <strong>📡 مصدر البيانات الحالي:</strong>
+          <span id="syncSourceLabel">التخزين المحلي للمتصفح (localStorage) — التحديث فوري على نفس الجهاز</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="refreshDataBtn">🔄 تحديث القائمة</button>
+          <button class="btn btn-sky btn-sm" id="openImportModalBtn">📥 استيراد تسليم طالب</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon blue">📄</div>
+          <div class="kpi-info">
+            <span>إجمالي التسليمات</span>
+            <strong id="kpiTotal">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon sky">📚</div>
+          <div class="kpi-info">
+            <span>السيشنز المُسلَّمة</span>
+            <strong id="kpiSessions">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green">💻</div>
+          <div class="kpi-info">
+            <span>حلول الكود البرمجي</span>
+            <strong id="kpiCodeCount">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber">🎯</div>
+          <div class="kpi-info">
+            <span>متوسط درجات الاختياري</span>
+            <strong id="kpiAvgMcq">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Actions Toolbar -->
+      <div class="admin-toolbar">
+        <div class="admin-filters">
+          <input type="text" id="searchInput" class="form-control" placeholder="🔍 ابحث باسم المهمة أو السيشن..." />
+
+          <select id="filterSession" class="form-control">
+            <option value="all">كل السيشنز</option>
+          </select>
+
+          <select id="filterType" class="form-control">
+            <option value="all">كل الأنواع (كود + اختياري)</option>
+            <option value="code">💻 حلول الكود فقط</option>
+            <option value="mcq">✅ درجات الاختياري فقط</option>
+          </select>
+        </div>
+
+        <div class="admin-actions-bar">
+          <button class="btn btn-secondary btn-sm" id="loadDemoBtn">✨ تحميل بيانات تجريبية</button>
+          <button class="btn btn-secondary btn-sm" id="exportCsvBtn">📊 تصدير Excel (CSV)</button>
+          <button class="btn btn-secondary btn-sm" id="exportJsonBtn">⬇ تصدير JSON</button>
+          <button class="btn btn-ghost btn-sm" id="clearAllBtn" style="color:var(--danger);">🗑️ مسح الكل</button>
+        </div>
+      </div>
+
+      <!-- Submissions Table -->
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>السيشن والمهمة</th>
+                <th>النوع</th>
+                <th>النتيجة / الفحص</th>
+                <th>تقييم المدرس</th>
+                <th>وقت التسليم</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="submissionsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyTableState" class="empty-state hidden">
+          <span class="emoji">📭</span>
+          <h3 style="color:var(--text-primary);">لا توجد تسليمات حتى الآن</h3>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>إعداد عاصم البن</strong> — <span>PyBlue Academy</span></div>
+      <div><a href="index.html" style="color: var(--primary); font-weight: 700;">🎓 العودة للمنصة</a></div>
+    </div>
+  </footer>
+
+  <!-- ==================== INSPECT SUBMISSION MODAL ==================== -->
+  <div class="modal-overlay hidden" id="inspectModal">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <h3 id="inspectTitle">تفاصيل حل الطالب</h3>
+        <button class="btn btn-ghost btn-sm" id="closeInspectModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="inspectMeta" style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px; font-size:0.9rem; color:var(--text-secondary);"></div>
+
+        <!-- Code Image Section -->
+        <div id="inspectCodeSection">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>🖼️ صورة الكود المُسلَّمة:</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sky btn-sm" id="adminOpenImageBtn">🔍 فتح بالحجم الكامل</button>
+              <button class="btn btn-secondary btn-sm" id="adminDownloadImageBtn">⬇ تحميل الصورة</button>
+            </div>
+          </div>
+          <img id="inspectCodeImg" class="admin-image-preview hidden" alt="صورة الكود" />
+          <pre class="admin-code-preview hidden" id="inspectCodePre"></pre>
+          <p id="inspectStudentNote" class="hidden" style="margin-top:8px; font-size:0.9rem; color:var(--text-secondary);"></p>
+        </div>
+
+        <!-- MCQ Details Section -->
+        <div id="inspectMcqSection" class="hidden">
+          <strong>📝 تفاصيل إجابات الاختيار من متعدد:</strong>
+          <div id="inspectMcqList" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Teacher Grading & Feedback -->
+        <hr style="border:none; border-top:1px solid var(--border-color); margin:18px 0;" />
+        <h4 style="margin-bottom:10px;">✍️ تقييم وملاحظات المدرس</h4>
+        <div style="display:grid; grid-template-columns: 180px 1fr; gap:12px; align-items:start;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="teacherGradeInput">الدرجة / التقييم</label>
+            <input type="text" id="teacherGradeInput" class="form-control" placeholder="مثال: 10/10 أو ممتاز" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="teacherNoteInput">ملاحظة المدرس</label>
+            <input type="text" id="teacherNoteInput" class="form-control" placeholder="مثال: كود نظيف ومنظم، أحسنت!" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger btn-sm" id="deleteSubmissionBtn" style="margin-left:auto;">🗑️ حذف التسليم</button>
+        <button class="btn btn-secondary btn-sm" id="cancelInspectBtn">إغلاق</button>
+        <button class="btn btn-primary btn-sm" id="saveReviewBtn">💾 حفظ التقييم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMPORT SUBMISSION MODAL ==================== -->
+  <div class="modal-overlay hidden" id="importModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📥 استيراد تسليم طالب</h3>
+        <button class="btn btn-ghost btn-sm" id="closeImportModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="importCodeInput">الصق كود التسليم (PYBLUE1:...) أو محتوى JSON:</label>
+          <textarea id="importCodeInput" class="form-control ltr" rows="5" placeholder="PYBLUE1:eyJpZCI6..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="importFileInput">أو اختر ملف JSON واحد أو أكثر:</label>
+          <input type="file" id="importFileInput" accept=".json" multiple class="form-control" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="cancelImportBtn">إلغاء</button>
+        <button class="btn btn-primary btn-sm" id="confirmImportBtn">استيراد الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD SYNC SETTINGS MODAL ==================== -->
+  <div class="modal-overlay hidden" id="cloudModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>☁️ إعداد المزامنة السحابية (اختياري لـ GitHub Pages)</h3>
+        <button class="btn btn-ghost btn-sm" id="closeCloudModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:14px;">
+          لتلقي حلول الطلاب <strong>تلقائياً من أجهزتهم المختلفة</strong> على GitHub Pages بدون أي سيرفر خلفي:
+          أنشئ قاعدة بيانات مجانية على <strong>Firebase Realtime Database</strong> وضع رابطها هنا (وفي <code>js/config.js</code> قبل الرفع على GitHub).
+        </p>
+        <div class="form-group">
+          <label for="firebaseUrlInput">رابط Firebase Realtime Database:</label>
+          <input
+            type="url"
+            id="firebaseUrlInput"
+            class="form-control ltr"
+            placeholder="https://your-project-default-rtdb.firebaseio.com"
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="clearCloudBtn">إيقاف السحابة</button>
+        <button class="btn btn-primary btn-sm" id="saveCloudBtn">حفظ والاتصال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sessions-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyBlue Academy — منصة تعلم بايثون</title>
+
+  <!-- Arabic & Code Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Platform Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand" id="brandHomeBtn" title="العودة للرئيسية">
+        <div class="brand-logo">Py</div>
+        <div class="brand-text">
+          <h1 id="navSiteName">PyBlue Academy</h1>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="admin.html" class="btn btn-secondary btn-sm" title="لوحة تحكم الأدمن لعرض الحلول">
+          <span>🛡️</span> صفحة الأدمن
+        </a>
+
+        <button class="btn btn-secondary btn-icon" id="themeToggleBtn" title="تبديل الوضع الليلي/النهاري">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+    <!-- ========== HOME VIEW (HERO + SESSIONS LIST) ========== -->
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <h2>تعلّم البرمجة بلغة بايثون</h2>
+            <div class="hero-cta" style="margin-top: 18px;">
+              <button class="btn btn-white" id="heroStartBtn">🚀 ابدأ الآن</button>
+            </div>
+          </div>
+
+          <div class="hero-stats-card">
+            <div class="hero-stats-header">
+              <span>تقدمك الإجمالي</span>
+              <strong id="overallPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <strong id="statSolvedCode">0/0</strong>
+                <small>مسائل كود</small>
+              </div>
+              <div class="mini-stat">
+                <strong id="statCorrectMcq">0/0</strong>
+                <small>إجابات اختياري</small>
+              </div>
+              <div class="mini-stat">
+                <strong id="statXp">0 XP</strong>
+                <small>نقاط الإنجاز</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges Strip -->
+      <div class="badges-strip" id="badgesStrip"></div>
+
+      <!-- Sessions Grid -->
+      <div class="section-header">
+        <h3>📚 السيشنز</h3>
+      </div>
+      <div class="sessions-grid" id="sessionsGrid"></div>
+    </section>
+
+    <!-- ========== SESSION WORKSPACE VIEW ========== -->
+    <section id="sessionView" class="hidden">
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <button class="btn btn-secondary btn-sm" id="backToHomeBtn">➜ كل السيشنز</button>
+          <div>
+            <span class="session-num" id="wsSessionBadge">سيشن 1</span>
+            <h2 id="wsSessionTitle">عنوان السيشن</h2>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="prevSessionBtn">السيشن السابق</button>
+          <button class="btn btn-primary btn-sm" id="nextSessionBtn">السيشن التالي</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="workspace-tabs">
+        <button class="tab-btn active" data-tab="lessons">
+          <span>📖</span> الشرح والأمثلة
+          <span class="tab-count" id="tabCountLessons">0</span>
+        </button>
+        <button class="tab-btn" data-tab="mcq">
+          <span>✅</span> أسئلة الاختياري
+          <span class="tab-count" id="tabCountMcq">0</span>
+        </button>
+        <button class="tab-btn" data-tab="coding">
+          <span>🖼️</span> مسائل الكود (رفع صورة)
+          <span class="tab-count" id="tabCountCoding">0</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Lessons -->
+      <div id="tabLessons" class="tab-panel">
+        <div class="lessons-stack" id="lessonsContainer"></div>
+      </div>
+
+      <!-- Tab 2: MCQ Quiz -->
+      <div id="tabMcq" class="tab-panel hidden">
+        <div class="quiz-container" id="mcqContainer"></div>
+      </div>
+
+      <!-- Tab 3: Coding Tasks (English Problem + Code Screenshot Upload) -->
+      <div id="tabCoding" class="tab-panel hidden">
+        <div class="coding-selector" id="codingTaskSelector"></div>
+
+        <div class="coding-workspace">
+          <!-- Problem Statement (English / LTR) -->
+          <div class="problem-panel ltr" dir="ltr" id="problemPanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="problem-difficulty" id="taskDifficulty">Easy</span>
+              <span id="taskSolvedBadge" class="session-status new">Not Submitted</span>
+            </div>
+            <h3 id="taskTitle">Task Title</h3>
+            <p class="problem-desc" id="taskDescription" style="white-space: pre-line;"></p>
+
+            <div class="problem-io-box">
+              <strong>Sample Input:</strong>
+              <pre id="taskSampleInput"></pre>
+            </div>
+
+            <div class="problem-io-box">
+              <strong>Expected Output:</strong>
+              <pre id="taskSampleOutput"></pre>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" id="toggleHintBtn">💡 Show Hint</button>
+            </div>
+
+            <div class="hint-box hidden" id="taskHintBox"></div>
+          </div>
+
+          <!-- Code Screenshot Upload Panel -->
+          <div class="upload-panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <h3 style="font-size:1.1rem; font-weight:800;">📸 رفع صورة الكود</h3>
+              <span style="font-size:0.82rem; color:var(--text-muted);">PNG / JPG / Paste (Ctrl+V)</span>
+            </div>
+
+            <input type="file" id="codeImageInput" accept="image/*" class="hidden" />
+
+            <!-- Dropzone -->
+            <div class="upload-dropzone" id="uploadDropzone">
+              <div class="upload-dropzone-icon">📷</div>
+              <strong style="font-size:1rem; color:var(--text-primary);">اضغط لاختيار صورة الكود أو اسحبها هنا</strong>
+              <span style="font-size:0.84rem; color:var(--text-muted);">يمكنك أيضاً لصق لقطة شاشة مباشرة بـ Ctrl + V</span>
+            </div>
+
+            <!-- Image Preview -->
+            <div class="upload-preview-box hidden" id="uploadPreviewBox">
+              <img id="uploadPreviewImg" alt="صورة الكود" />
+              <div class="upload-preview-bar">
+                <span id="uploadImageMeta">جاهز للحفظ</span>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-secondary btn-sm" id="changeImageBtn">🔄 تغيير الصورة</button>
+                  <button class="btn btn-ghost btn-sm" id="removeImageBtn" style="color:var(--danger);">حذف</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Note -->
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="uploadNoteInput">ملاحظة (اختياري)</label>
+              <input type="text" id="uploadNoteInput" class="form-control" placeholder="اكتب أي ملاحظة مع الحل إن أردت..." />
+            </div>
+
+            <!-- Save & Share Actions -->
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:6px;">
+              <span id="saveStatusMsg" style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+                ارفع صورة الكود ثم اضغط حفظ.
+              </span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-success" id="saveSolutionBtn" disabled>
+                  💾 حفظ وإرسال للأدمن
+                </button>
+                <button class="btn btn-secondary btn-sm hidden" id="shareSolutionBtn">
+                  📤 كود التسليم
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>إعداد عاصم البن</strong> — <span>PyBlue Academy</span>
+      </div>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="admin.html" style="color: var(--primary); font-weight: 700;">🛡️ الدخول لصفحة الأدمن</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SHARE SUBMISSION MODAL ==================== -->
+  <div class="modal-overlay hidden" id="shareModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📤 تسليم الحل (لأجهزة مختلفة)</h3>
+        <button class="btn btn-ghost btn-sm" id="closeShareModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+          تم حفظ صورة الكود في <strong>صفحة الأدمن</strong>
+          <span id="shareCloudNote"></span>.
+          لإرساله لجهاز آخر بدون ربط سحابي، انسخ كود التسليم أو حمّل ملف JSON:
+        </p>
+        <div class="share-code-box" id="shareCodeText"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="downloadSubmissionJsonBtn">⬇ تحميل ملف JSON</button>
+        <button class="btn btn-primary btn-sm" id="copyShareCodeBtn">📋 نسخ كود التسليم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Platform Modules (100% Pure Lightweight JS — No Pyodide / No Compiler!) -->
+  <script src="js/config.js"></script>
+  <script src="js/sessions-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
