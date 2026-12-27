@@ -399,75 +399,323 @@ print("Clean code! x =", x)`
   },
 
   // =========================================================================
-  // SESSION 2 (مخفية حالياً — غيّر visible إلى true لإظهارها لاحقاً)
+  // SESSION 2 (مفعّلة — f-string, Operators, datetime | تراكمية مع السيشن 1)
   // =========================================================================
   {
     id: 2,
-    visible: false,
-    title: "العمليات الحسابية والنصوص",
-    subtitle: "العمليات الحسابية، القسمة الصحيحة، باقي القسمة، والتعامل مع النصوص",
+    visible: true,
+    title: "السيشن الثانية: f-string • Operators • datetime",
+    subtitle: "",
     icon: "🧮",
-    duration: "50 دقيقة",
-    level: "مبتدئ",
+    duration: "75 دقيقة",
+    level: "مبتدئ - متوسط",
     lessons: [
       {
-        title: "1. العمليات الحسابية في بايثون",
+        title: "1. النصوص المنسقة (f-strings) وتنسيق الأرقام",
         content: `
-          <p>تدعم بايثون العمليات: الجمع <code>+</code>، الطرح <code>-</code>، الضرب <code>*</code>، القسمة <code>/</code>، القسمة الصحيحة <code>//</code>، باقي القسمة <code>%</code>، والأس <code>**</code>.</p>
+          <ul>
+            <li>نضع حرف <code>f</code> قبل التنصيص لدمج المتغيرات والعمليات الحسابية داخل <code>{ }</code>.</li>
+            <li>لتقريب الأرقام العشرية لرقمين عشريين نستخدم <code>{value:.2f}</code>.</li>
+            <li>يمكن كتابة نص منسق متعدد الأسطر باستخدام <code>f""" ... """</code>.</li>
+          </ul>
         `,
-        exampleCode: `price = 50
-qty = 3
-total = price * qty
-print(f"الإجمالي = {total}")
-print("باقي قسمة 17 على 5 =", 17 % 5)
-print("2 أس 4 =", 2 ** 4)`
+        exampleCode: `A, B = 10, 5
+print(f"Sum of {A} and {B} is {A + B}.")
+
+value = 1234.56789
+print(f"Formatted value: {value:.2f}")  # 1234.57
+
+name = "Ahmed"
+age, mark = 20, 85
+info = f"""Name = {name}
+Age  = {age}
+Mark = {mark}"""
+print(info)`
+      },
+      {
+        title: "2. المعاملات الحسابية (Arithmetic Operators) وأولويات التنفيذ",
+        content: `
+          <ul>
+            <li><code>+</code> جمع • <code>-</code> طرح • <code>*</code> ضرب • <code>/</code> قسمة عشريّة • <code>//</code> قسمة صحيحة (للأسفل) • <code>%</code> باقي القسمة • <code>**</code> الأس.</li>
+            <li>الأولوية: الأقواس <code>()</code> والدوال مثل <code>abs()</code> ← الأس <code>**</code> ← <code>* / // %</code> ← <code>+ -</code>.</li>
+            <li>انتبه: القسمة الصحيحة للسالب تقرّب للأسفل (<code>-17 // 5 == -4</code>)، ومع الـ float تعطي float (<code>11. // 5. == 2.0</code>).</li>
+          </ul>
+        `,
+        exampleCode: `print(5 * (3 + abs(-12) / 3))  # 35.0
+print("10 // 6 =", 10 // 6)    # 1
+print("10 % 6  =", 10 % 6)     # 4
+print("-17 // 5 =", -17 // 5)  # -4
+print("145 min ->", 145 // 60, "hours &", 145 % 60, "min")
+print(f"2**3 = {2**3}, sqrt(5) = {5**0.5:.2f}")`
+      },
+      {
+        title: "3. معاملات الإسناد (Assignment Operators) والتعيين المتعدد",
+        content: `
+          <ul>
+            <li><code>=</code> تخزين • <code>+=</code> • <code>-=</code> • <code>*=</code> • <code>/=</code> • <code>%=</code> • <code>**=</code> • <code>//=</code> (تُنفّذ العملية وتخزّن الناتج في نفس المتغير).</li>
+            <li>التعيين المتعدد: <code>a = b = c = 1</code> أو <code>a, b, c = 5, 10, 15</code>.</li>
+            <li>تبديل قيمتين في سطر واحد (Swapping): <code>(a, b) = (b, a)</code>.</li>
+          </ul>
+        `,
+        exampleCode: `x = 10
+x += 4   # 14
+x -= 3   # 11
+x *= 2   # 22
+x /= 2   # 11.0
+x %= 3   # 2.0
+x **= 2  # 4.0
+x //= 3  # 1.0
+print("Final x =", x)
+
+a, b = 5, 9
+a, b = b, a
+print(f"Swapped: a={a}, b={b}")`
+      },
+      {
+        title: "4. معاملات المقارنة (Comparison) والهوية (is) والعضوية (in)",
+        content: `
+          <ul>
+            <li>معاملات المقارنة ترجع دائماً قيمة منطقية (<code>True</code> أو <code>False</code>): <code>&gt;</code> • <code>&lt;</code> • <code>&gt;=</code> • <code>&lt;=</code> • <code>==</code> • <code>!=</code>.</li>
+            <li>معاملات الهوية: <code>is</code> و <code>is not</code> (مثل <code>type(2) is int</code>).</li>
+            <li>معاملات العضوية: <code>in</code> و <code>not in</code> (مثل <code>'H' in "Heba"</code>).</li>
+          </ul>
+        `,
+        exampleCode: `x, y = 8, 3
+print("x == y:", x == y)   # False
+print("x != y:", x != y)   # True
+print("x > y :", x > y)    # True
+print("x <= y:", x <= y)   # False
+
+print(type(2) is int)       # True
+print(type(3.0) is not int) # True
+print('H' in "Heba")        # True`
+      },
+      {
+        title: "5. المعاملات المنطقية (Logical Operators)",
+        content: `
+          <ul>
+            <li><code>and</code>: ترجع <code>True</code> فقط إذا كان الشرطان صحيحين.</li>
+            <li><code>or</code>: ترجع <code>True</code> إذا تحقق شرط واحد على الأقل.</li>
+            <li><code>not</code>: تعكس القيمة المنطقية.</li>
+            <li>ترتيب الأولوية: <code>not</code> ← <code>and</code> ← <code>or</code>.</li>
+          </ul>
+        `,
+        exampleCode: `x, y = 8, 3
+print((x > 5) and (y < 10))   # True
+print((x < 5) or (y < 10))    # True
+print(not (x == y))           # True`
+      },
+      {
+        title: "6. الموديولز وموديول التاريخ والوقت (Module datetime)",
+        content: `
+          <ul>
+            <li>الموديول (Module) هو ملف بايثون <code>.py</code> يحتوي على دوال جاهزة تُستدعى بـ <code>import</code> أو <code>from ... import ...</code>.</li>
+            <li>نستدعي <code>from datetime import *</code> ونحصل على تاريخ اليوم بـ <code>datetime.today()</code> والسنة الحالية عبر <code>.year</code> (أو <code>from datetime import date</code> ثم <code>date.today()</code>).</li>
+          </ul>
+        `,
+        exampleCode: `from datetime import *
+
+dob = int(input("Enter your birth year: "))
+today = datetime.today()
+year = today.year
+age = year - dob
+print(f"Current Year: {year} | Your age = {age}")`
       }
     ],
     mcqs: [
       {
         id: "s2_q1",
-        question: "ما هو ناتج العملية الحسابية 10 // 3 في بايثون؟",
-        options: ["3.333", "3", "1", "30"],
+        question: "ما هو ناتج تشغيل الكود التالي باستخدام تنسيق الأرقام في f-string؟",
+        code: `value = 1234.56789\nprint(f"Value: {value:.2f}")`,
+        options: ["Value: 1234.56", "Value: 1234.57", "Value: 1234.5", "Value: 1235"],
         correctIndex: 1,
-        explanation: "الرمز // يقوم بالقسمة الصحيحة (Floor Division) فيحذف الكسر ويعطي 3."
+        explanation: "التنسيق :.2f يقرّب الرقم العشري إلى أقرب رقمين بعد العلامة العشرية، فيتحول 1234.56789 إلى 1234.57."
       },
       {
         id: "s2_q2",
-        question: "ما ناتج 14 % 4 في بايثون؟",
-        options: ["3", "2", "3.5", "0"],
+        question: "ما هو ناتج الكود التالي (انتبه لوجود أو غياب حرف f)؟",
+        code: `age = 25\nprint("Your age = {age}")`,
+        options: ["Your age = 25", "Your age = {age}", "خطأ SyntaxError", "25"],
         correctIndex: 1,
-        explanation: "العامل % يعطي باقي القسمة: 14 ÷ 4 = 3 والباقي 2."
+        explanation: "عند نسيان حرف f قبل علامات التنصيص، تتعامل بايثون مع {age} كنص عادي وتطبعها حرفياً كما هي."
       },
       {
         id: "s2_q3",
-        question: "ما هو ناتج الكود التالي؟",
-        code: `a = "4"\nb = "5"\nprint(a + b)`,
-        options: ["9", "45", "4 5", "خطأ برمجي"],
+        question: "ما هو ناتج التعبير الحسابي التالي مع مراعاة أولويات التنفيذ؟",
+        code: `print(5 * (3 + abs(-12) / 3))`,
+        options: ["25.0", "35.0", "15.0", "-5.0"],
         correctIndex: 1,
-        explanation: "لأن a و b نصوص (str)، فإن + تقوم بدمج النصين معاً ليصبح الناتج 45."
+        explanation: "نحسب abs(-12) = 12 أولاً، ثم 12 / 3 = 4.0، ثم 3 + 4.0 = 7.0، وأخيراً 5 * 7.0 = 35.0."
       },
       {
         id: "s2_q4",
-        question: "ما ناتج 2 ** 3 في بايثون؟",
-        options: ["6", "8", "9", "5"],
+        question: "ما هو ناتج تشغيل الكود التالي؟",
+        code: `print(10 // 6, 10 % 6)`,
+        options: ["1.66 4", "1 4", "2 4", "4 1"],
         correctIndex: 1,
-        explanation: "العامل ** يمثل الأس (Power)، و 2 أس 3 يساوي 8."
+        explanation: "القسمة الصحيحة 10 // 6 تعطي 1، وباقي القسمة 10 % 6 يعطي 4."
+      },
+      {
+        id: "s2_q5",
+        question: "ما هو ناتج القسمة الصحيحة للعدد السالب التالي في بايثون؟",
+        code: `print(-17 // 5)`,
+        options: ["-3", "-4", "-3.4", "3"],
+        correctIndex: 1,
+        explanation: "المعامل // يقرّب الناتج دائماً للأسفل (Floor) نحو سالب ما لا نهاية: -17 / 5 = -3.4 والرقم الأصغر الأقرب هو -4."
+      },
+      {
+        id: "s2_q6",
+        question: "ما هو ناتج الكود التالي في بايثون؟",
+        code: `print(11. // 5.)`,
+        options: ["2", "2.2", "2.0", "1.0"],
+        correctIndex: 2,
+        explanation: "عندما يكون أحد طرفي // من النوع float، يكون الناتج float أيضاً، لذلك 11. // 5. يعطي 2.0."
+      },
+      {
+        id: "s2_q7",
+        question: "ما هي القيمة النهائية للمتغير x بعد تنفيذ معاملات الإسناد التالية؟",
+        code: `x = 10\nx += 4\nx -= 3\nx *= 2\nprint(x)`,
+        options: ["11", "22", "28", "14"],
+        correctIndex: 1,
+        explanation: "تتغير قيمة x كالتالي: 10 ← +4 تصبح 14 ← -3 تصبح 11 ← *2 تصبح 22."
+      },
+      {
+        id: "s2_q8",
+        question: "ما هو ناتج تنفيذ معاملات الإسناد التالية؟",
+        code: `x = 22\nx /= 2\nx %= 3\nprint(x)`,
+        options: ["2", "2.0", "11.0", "3.0"],
+        correctIndex: 1,
+        explanation: "القسمة /= تحول 22 إلى 11.0 (float)، ثم باقي قسمة 11.0 على 3 يساوي 2.0."
+      },
+      {
+        id: "s2_q9",
+        question: "ما هو ناتج معاملات المقارنة التالية؟",
+        code: `x = 8\ny = 3\nprint(x != y, x <= y)`,
+        options: ["False True", "True False", "True True", "False False"],
+        correctIndex: 1,
+        explanation: "8 لا يساوي 3 (True)، بينما 8 ليس أصغر من أو يساوي 3 (False)."
+      },
+      {
+        id: "s2_q10",
+        question: "ما هو ناتج التعبير المنطقي التالي؟",
+        code: `x = 8\ny = 3\nprint((x < 5) or (y < 10))`,
+        options: ["True", "False", "8", "3"],
+        correctIndex: 0,
+        explanation: "(x < 5) هي False و (y < 10) هي True، ومعامل or يرجع True طالما تحقق شرط واحد على الأقل."
+      },
+      {
+        id: "s2_q11",
+        question: "ما هو الترتيب الصحيح لأولوية تنفيذ المعاملات المنطقية (Logical Operators) من الأعلى إلى الأقل؟",
+        options: [
+          "and ثم or ثم not",
+          "or ثم and ثم not",
+          "not ثم and ثم or",
+          "لها نفس الأولوية تماماً"
+        ],
+        correctIndex: 2,
+        explanation: "حسب جدول أولويات المعاملات في بايثون: not الأعلى أولوية، يليها and، وأخيراً or."
+      },
+      {
+        id: "s2_q12",
+        question: "ما هو ناتج استخدام معاملات الهوية (is not) والعضوية (in) في الكود التالي؟",
+        code: `print(type(3.0) is not int, 'H' in "Heba")`,
+        options: ["False True", "True False", "True True", "False False"],
+        correctIndex: 2,
+        explanation: "نوع 3.0 هو float وليس int (True)، والحرف 'H' موجود داخل النص \"Heba\" (True)."
+      },
+      {
+        id: "s2_q13",
+        question: "بعد كتابة from datetime import *، كيف نحصل على السنة الحالية في بايثون؟",
+        options: [
+          "datetime.year()",
+          "today = datetime.today() ثم today.year",
+          "date.now().getYear()",
+          "time.today().year"
+        ],
+        correctIndex: 1,
+        explanation: "نستدعي الدالة datetime.today() للحصول على التاريخ والوقت الحالي ثم نقرأ الخاصية .year."
+      },
+      {
+        id: "s2_q14",
+        question: "ما هو الموديول (Module) في بايثون، وكيف نستورد منه دالة محددة فقط مثل date من datetime؟",
+        options: [
+          "أي ملف بامتداد .py — ونستورد بـ from datetime import date",
+          "أي ملف بامتداد .txt — ونستورد بـ include datetime.date",
+          "متغير نصي — ونستورد بـ using datetime",
+          "نوع بيانات رقمي — ونستورد بـ get date"
+        ],
+        correctIndex: 0,
+        explanation: "أي ملف بايثون بامتداد .py هو Module، ولاستيراد جزء محدد منه نستخدم الصيغة from module import part."
+      },
+      {
+        id: "s2_q15",
+        question: "تراكمي: ماذا يحدث عند تنفيذ الكود التالي؟",
+        code: `x = "hi"\ndel(x)\nprint(x)`,
+        options: [
+          "يطبع hi",
+          "يطبع None",
+          "يحدث NameError لأن المتغير x تم حذفه",
+          "يطبع 0"
+        ],
+        correctIndex: 2,
+        explanation: "الأمر del(x) يحذف المتغير x من الذاكرة، ومحاولة طباعته بعدها تسبب خطأ وقت تشغيل NameError."
       }
     ],
     codingTasks: [
       {
         id: "s2_t1",
-        title: "Task 1: Rectangle Area",
+        title: "Task 1: Age Calculator (datetime + f-string)",
         difficulty: "Easy",
-        description: "Read two integers (length and width, one per line) and print the rectangle area (length * width).",
-        sampleInput: "5\n4",
-        sampleOutput: "20",
-        hint: "Read with int(input()) and print length * width.",
-        starterCode: `# Read length and width, then print area\n`,
-        tests: [
-          { name: "Test 1: 5 x 4", stdin: "5\n4", checkType: "stdout_exact", expected: "20" },
-          { name: "Test 2: 12 x 3", stdin: "12\n3", checkType: "stdout_exact", expected: "36" }
-        ]
+        description: "Write a Python program (with a # comment) that:\n1. Imports datetime (from datetime import *).\n2. Reads the user's name and birth year (int) using input().\n3. Calculates age = datetime.today().year - birth_year.\n4. Prints the result using an f-string.",
+        sampleInput: "Ali\n2005",
+        sampleOutput: "Hello Ali, your age is 21",
+        hint: "Use:\nfrom datetime import *\nyear = datetime.today().year\nage = year - birth_year\nprint(f\"Hello {name}, your age is {age}\")",
+        starterCode: `# Age Calculator\n`,
+        tests: []
+      },
+      {
+        id: "s2_t2",
+        title: "Task 2: Minutes to Hours (Arithmetic // and %)",
+        difficulty: "Easy",
+        description: "Write a Python program that:\n1. Reads total minutes as an integer using int(input()).\n2. Calculates hours = total // 60 and minutes = total % 60.\n3. Prints the result using an f-string.",
+        sampleInput: "145",
+        sampleOutput: "2 hours and 25 minutes",
+        hint: "Use // for full hours and % for the remaining minutes.",
+        starterCode: `# Minutes to Hours\n`,
+        tests: []
+      },
+      {
+        id: "s2_t3",
+        title: "Task 3: Score Update (Assignment Operators)",
+        difficulty: "Easy",
+        description: "Write a Python program (with a # comment) that:\n1. Reads a starting score as an integer using int(input()).\n2. Updates score step-by-step using Assignment Operators:\n   - Add 10 (score += 10)\n   - Multiply by 2 (score *= 2)\n   - Subtract 5 (score -= 5)\n3. Prints the final score using an f-string.",
+        sampleInput: "10",
+        sampleOutput: "Final Score = 35",
+        hint: "Apply score += 10, then score *= 2, then score -= 5, and print(f\"Final Score = {score}\").",
+        starterCode: `# Score Update\n`,
+        tests: []
+      },
+      {
+        id: "s2_t4",
+        title: "Task 4: Circle Area (Arithmetic ** + f-string :.2f)",
+        difficulty: "Easy",
+        description: "Write a Python program that:\n1. Imports math (or sets pi = 3.14159).\n2. Reads the radius r as a float using float(input()).\n3. Calculates area = math.pi * (r ** 2).\n4. Prints area rounded to 2 decimal places using an f-string (:.2f).",
+        sampleInput: "5",
+        sampleOutput: "Area = 78.54",
+        hint: "Use float(input()) for r, math.pi * (r ** 2) for area, and print(f\"Area = {area:.2f}\").",
+        starterCode: `# Circle Area\n`,
+        tests: []
+      },
+      {
+        id: "s2_t5",
+        title: "Task 5: Pass Check (Comparison + Logical Operators)",
+        difficulty: "Easy",
+        description: "Write a Python program that:\n1. Reads a student's score (int) and attendance (int) using int(input()).\n2. Checks if the student passed using Comparison & Logical operators:\n   passed = (score >= 50) and (attendance >= 75)\n3. Prints the result using an f-string.",
+        sampleInput: "70\n80",
+        sampleOutput: "Passed: True",
+        hint: "Store passed = (score >= 50) and (attendance >= 75), then print(f\"Passed: {passed}\").",
+        starterCode: `# Pass Check\n`,
+        tests: []
       }
     ]
   },
